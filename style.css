@@ -1,0 +1,849 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background-color: #f4f4f4;
+    padding: 1rem;
+    text-align: center;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    padding: 0.5rem 1rem;
+}
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.menu li {
+    margin-right: 1rem;
+}
+
+.menu li a {
+    text-decoration: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.3s ease;
+}
+.menu li a:hover {
+    background-color: #555;
+    border-radius: 5px;
+}
+
+.register-button {
+    text-decoration: none;
+    background-color: #ff6347;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+.register-button:hover {
+    background-color: #ff4500;
+}
+
+.button {
+    display: inline-block;
+    background-color: #008cba;
+    color: white;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.main-content {
+    text-align: center;
+    margin: 2rem;
+}
+
+.button:hover {
+    background-color: #005f5f;
+}
+
+.back-button {
+    background-color: #6c757d;
+}
+
+.back-button:hover {
+    background-color: #5a6268;
+}
+
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 2rem;
+}
+
+/* events */
+.filter-bar {
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+#category {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    margin-left: 10px;
+}
+
+/* Стили карточек событий */
+#event-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+.events {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 2rem;
+}
+
+.event-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.event-card h3 {
+    margin: 0 0 10px;
+    color: #007BFF;
+}
+
+.event-card p {
+    margin: 0;
+    color: #555;
+}
+
+.event-card .button {
+    display: inline-block;
+    background-color: #008cba;
+    color: white;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.event-card .button:hover {
+    background-color: #005f5f;
+}
+
+
+/* registartion form */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input {
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.registration-form, .login-form {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.registration-form label, .login-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.registration-form input, .registration-form select, 
+.registration-form textarea, .login-form input {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.registration-form .button, .login-form .button {
+    background-color: #008cba;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.registration-form .button:hover, .login-form .button:hover {
+    background-color: #005f5f;
+}
+
+/* contact */
+.contact-details, .contact-form {
+    max-width: 600px;
+    margin: 0 auto 20px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.contact-form h3 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+
+.contact-form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #555;
+}
+
+
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.contact-form .button {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    background-color: #007BFF;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.contact-form .button:hover {
+    background-color: #0056b3;
+}
+
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #007BFF;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+.pagination {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.pagination a {
+    padding: 10px 15px;
+    text-decoration: none;
+    background-color: #f4f4f4;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    color: #333;
+}
+
+.pagination a.active {
+    background-color: #4CAF50;
+    color: white;
+}
+.error-message {
+    color: red;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+
+
+/* Стиль основного контента */
+.main-profile {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+/* Стиль для контейнера профиля */
+.profile-container {
+    display: flex;
+    justify-content: space-between;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Стиль для фотографии пользователя */
+.profile-photo {
+    width: 250px;
+    height: 250px;
+    margin-right: 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #ddd;
+}
+
+.profile-photo .profile-image {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+}
+
+
+/* Стиль для информации о пользователе */
+.profile-info {
+    flex: 1;
+}
+/* Контейнер для всех резервированных событий */
+.reservations-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.reservation-card {
+    width: 280px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    background-color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reservation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+.reservation-name {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+
+.reservation-date-time {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+
+.reservation-location {
+    font-size: 1.1em;
+}
+
+/* Стили для контейнера формы */
+.reservation-form {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff; /* Белый фон для формы */
+    border-radius: 8px; /* Слегка округленные углы */
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Тень для эффекта */
+    width: 100%;
+    max-width: 500px; /* Максимальная ширина формы */
+    box-sizing: border-box;
+}
+
+/* Стили для элементов формы */
+.reservation-form label {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.reservation-form input, 
+.reservation-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.reservation-form button {
+    background-color: #4CAF50; /* Зеленая кнопка */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.reservation-form button:hover {
+    background-color: #45a049; /* Темно-зеленый при наведении */
+}
+
+/* Стили для даты и времени */
+.reservation-form input[type="date"],
+.reservation-form input[type="time"] {
+    width: 100%;
+    padding: 10px;
+}
+
+/* Форма обновления данных */
+form.rez {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.rez input,
+.rez button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+}
+
+.rez button {
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.rez button:hover {
+    background-color: #218838;
+}
+
+/* Стиль для главного баннера */
+.hero-section {
+    text-align: center;
+    background: url('path/to/banner-image.jpg') no-repeat center center;
+    background-size: cover;
+    padding: 100px 20px;
+    color: rgba(45, 43, 43, 0.256);
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-section p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    padding: 15px 25px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    border-radius: 5px;
+}
+
+.cta-button:hover {
+    background-color: #0056b3;
+}
+
+/* Стиль для секции с услугами */
+.service-cards {
+    display: flex;
+    justify-content: space-between;
+    margin: 50px 0;
+}
+
+.service-card {
+    background-color: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 30%;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+/* Стиль для секции с особенностями */
+.features {
+    display: flex;
+    justify-content: space-between;
+    margin: 50px 0;
+}
+
+.feature {
+    background-color: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 30%;
+}
+
+.feature h3 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+
+
+.footer-links a {
+    color: #007bff;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+
+
+.login_h1 {
+    margin-bottom: 20px;
+    color: #0078d4;
+}
+
+.login_form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;     
+    height: 60vh; 
+    width: 100%;
+    max-width: 250px; 
+    margin: 0 auto; 
+    padding: 20px; 
+    box-sizing: border-box; 
+}
+
+
+
+.login_label {
+    font-weight: bold;
+    text-align: left;
+}
+
+.login_input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.login_input:focus {
+    outline: none;
+    border-color: #0078d4;
+    box-shadow: 0 0 5px rgba(0, 120, 212, 0.3);
+}
+
+.login_button {
+    background-color: #0078d4;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login_button:hover {
+    background-color: #005bb5;
+}
+
+.login_p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+.login_a {
+    color: #0078d4;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login_a:hover {
+    text-decoration: underline;
+}
+
+
+
+
+/* Grid for listing events (admin page) */
+.admin-event-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Event card design for admin page */
+.admin-event-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.admin-event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Event card title styling */
+.admin-event-card h3 {
+    margin: 0 0 10px;
+    color: #007BFF;
+}
+
+/* Event description or additional details */
+.admin-event-card p {
+    margin: 0;
+    color: #555;
+}
+
+/* Container for the form buttons (update and delete) */
+.admin-event-card .event-forms-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* Button styles */
+button.update-event-button,
+button.delete-event-button {
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Update button style */
+button.update-event-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+}
+
+button.update-event-button:hover {
+    background-color: #45a049;
+}
+
+/* Delete button style */
+button.delete-event-button {
+    background-color: #f44336;
+    color: white;
+    border: none;
+}
+
+button.delete-event-button:hover {
+    background-color: #e53935;
+}
+
+
+.create-event-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* Центрирование заголовков и формы */
+.admin-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.admin-header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.admin-header h2  {
+    font-size: 1.8rem;
+    margin-top: 20px;
+    color: #555;
+}
+.existing-events {
+    font-size: 1.8rem;
+    margin-top: 50px;
+    color: #555;
+}
+
+/* Стили для формы */
+.create-event-form {
+    width: 50%; /* Уменьшение ширины формы */
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-input {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: #fff;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background-color: #0056b3;
+}
+
+@media (max-width: 768px) {
+    .navbar,
+    .menu {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu li {
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .hero-section p {
+        font-size: 1.2rem;
+    }
+
+    .profile-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profile-photo {
+        margin-bottom: 20px;
+    }
+
+    .admin-event-list {
+        grid-template-columns: 1fr;
+    }
+    .reservation-form {
+        padding: 15px;
+        max-width: 90%; 
+    }
+    form.rez {
+        padding: 20px;
+        max-width: 90%; 
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0.5rem;
+    }
+
+    .menu li a {
+        font-size: 0.9rem;
+    }
+
+    .hero-section h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero-section p {
+        font-size: 1rem;
+    }
+
+    .main-content {
+        margin: 1rem;
+    }
+
+    .contact-details,
+    .contact-form {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .pagination a {
+        padding: 5px 10px;
+    }
+    .reservation-form {
+        padding: 15px;
+        max-width: 90%; 
+    }
+    form.rez {
+        padding: 20px;
+        max-width: 90%; 
+    }
+}
