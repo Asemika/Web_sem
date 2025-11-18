@@ -1,0 +1,675 @@
+/* =======================
+   GLOBAL
+======================= */
+
+body {
+    background: #fff8fb; /* нежный пастельный фон */
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #4a4a4a;
+}
+
+a {
+    text-decoration: none;
+    transition: 0.25s ease-in-out;
+}
+
+/* =======================
+   HEADER
+======================= */
+
+.header {
+    padding-bottom: 2rem;
+    background: #ffffff;
+    border-bottom: 1px solid #f2d8e6;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1rem 2rem;
+
+    /* нежное стекло */
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(14px);
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 5px 25px rgba(255, 176, 206, 0.22);
+}
+
+/* MENU */
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 1.8rem;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    color: #6b5d6d;
+    font-weight: 600;
+}
+
+.menu a:hover {
+    color: #ff72b6;
+}
+
+/* LOGIN BUTTON */
+.register-button {
+    padding: 0.6rem 1.3rem;
+    background: linear-gradient(135deg, #ffb6dc, #ffcfe7);
+    color: #6b006b !important;
+    border-radius: 12px;
+    font-weight: 600;
+
+    box-shadow: 0 6px 16px rgba(255, 150, 180, 0.3);
+}
+
+.register-button:hover {
+    background: linear-gradient(135deg, #ff8dc8, #ffc4e9);
+    transform: translateY(-3px);
+}
+
+/* =======================
+   HERO SECTION
+======================= */
+
+.hero-section {
+    margin: 2rem auto 0;
+    text-align: center;
+    padding: 4rem 2rem;
+
+    background: linear-gradient(135deg, #ffe4ef, #ffdffd, #e8f0ff);
+    color: #6b006b;
+
+    border-radius: 30px;
+    width: 92%;
+    max-width: 900px;
+
+    box-shadow: 0 12px 40px rgba(255, 180, 210, 0.35);
+}
+
+.hero-section h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.hero-section p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    padding: 0.9rem 2.2rem;
+    background: #ffffff;
+    color: #ff4fa3 !important;
+    border-radius: 14px;
+    font-weight: bold;
+
+    box-shadow: 0 6px 20px rgba(255, 100, 160, 0.25);
+}
+
+.cta-button:hover {
+    background: #fff3fc;
+    transform: translateY(-3px);
+}
+
+/* =======================
+   SECTIONS
+======================= */
+
+.main-content {
+    padding: 3rem 2rem;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Titles */
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #64406f;
+    margin-bottom: 1rem;
+}
+
+/* =======================
+   SERVICE CARDS
+======================= */
+
+.service-cards {
+    display: flex;
+    gap: 1.6rem;
+    margin-top: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    background: #ffffff;
+    padding: 2rem;
+    width: 300px;
+
+    border-radius: 20px;
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(255, 200, 223, 0.28);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(255, 160, 210, 0.35);
+}
+
+/* =======================
+   FEATURES
+======================= */
+
+.features {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.feature {
+    background: #ffffff;
+    padding: 2rem;
+    width: 300px;
+
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(200, 180, 255, 0.25);
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-8px);
+}
+
+/* =======================
+   CTA SECTION
+======================= */
+
+.cta-section {
+    text-align: center;
+    background: linear-gradient(135deg, #ffe8f5, #fff0fb);
+    padding: 3rem 2rem;
+
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(255, 160, 210, 0.25);
+    margin-top: 3rem;
+}
+
+.cta-section .cta-button {
+    background: linear-gradient(135deg, #ff72b6, #ffa8dd);
+    color: white !important;
+}
+
+/* =======================
+   FOOTER
+======================= */
+
+.footer {
+    text-align: center;
+    padding: 2rem;
+    background: #ffeaf6;
+    color: #77577d;
+}
+
+.footer-links a {
+    color: #ff62b5;
+    font-weight: 600;
+}
+
+/* =======================
+   contacts
+======================= */
+
+/* Sub-hero (верхняя часть без картинки) */
+.sub-hero-section {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #fdf1ff, #e6f3ff, #fff7ea);
+    border-radius: 0 0 40px 40px;
+    margin-bottom: 40px;
+}
+
+.sub-hero-section h1 {
+    font-size: 3rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.sub-hero-section p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* Contact page layout */
+.contact-page .contact-wrapper {
+    display: flex;
+    gap: 30px;
+    padding: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Left card */
+.contact-info-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 350px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    animation: fadeInUp 0.6s ease;
+}
+
+.contact-info-card h2 {
+    margin-bottom: 15px;
+}
+
+.info-block h3 {
+    margin-top: 20px;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+/* Right card: form */
+.contact-form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 400px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    animation: fadeInUp 0.6s ease;
+}
+
+.contact-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form-card input,
+.contact-form-card textarea {
+
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+}
+
+.contact-form-card textarea {
+    height: 120px;
+    resize: none;
+}
+
+/* Soft animation */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/* --- 🌸 PROFILE PAGE MAIN WRAPPER --- */
+.main-profile {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* --- 🌸 PROFILE HEADER SECTION --- */
+.profile-header {
+    background: linear-gradient(135deg, #fdefff, #fff8f0, #e9f3ff);
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    border: 1px solid #f1e6ff;
+}
+
+/* Profile photo */
+.profile-photo img.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+}
+
+/* Profile text */
+.profile-info p {
+    font-size: 1.1rem;
+    margin: 4px 0;
+    color: #444;
+}
+
+.profile-info strong {
+    color: #333;
+}
+
+/* --- 🌸 YOUR EVENTS SECTION --- */
+#your-events {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.reservations-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Reservation card */
+.reservation-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    width: 260px;
+    border: 1px solid #f0e6ff;
+}
+
+.reservation-card h3 {
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.reservation-card p {
+    color: #666;
+    margin: 4px 0;
+}
+
+/* Delete button */
+.reservation-card .button {
+    margin-top: 10px;
+    background: #ffb0c6;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.reservation-card .button:hover {
+    background: #ff8fb2;
+}
+
+/* --- 🌸 UPDATE FORM --- */
+.rez {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #f0e6ff;
+}
+
+/* Labels */
+.rez label {
+    font-weight: bold;
+    color: #444;
+}
+
+/* Inputs */
+.rez input[type="text"],
+.rez input[type="email"],
+.rez input[type="password"],
+.rez input[type="file"] {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #d8d8d8;
+    background: #fafafa;
+}
+
+/* Update button */
+.rez button {
+    margin-top: 10px;
+    padding: 12px;
+    background: #a4c8ff;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.rez button:hover {
+    background: #8bb6ff;
+}
+
+
+/* ===== Global ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe6f2 0%, #e6f3ff 100%);
+    /* мягкий розово-голубой градиент */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ===== Header ===== */
+.header {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    padding: 15px 0;
+}
+
+.navbar .menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar .menu a {
+    text-decoration: none;
+    color: #444;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.navbar .menu a:hover {
+    color: #ff6fb7;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+}
+
+/* ===== Login Page ===== */
+.login_h1 {
+    color: #333;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.login_form {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    width: 320px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login_label {
+    font-size: 16px;
+    color: #555;
+}
+
+.login_input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.login_input:focus {
+    border-color: #ff8ec3;
+    outline: none;
+    box-shadow: 0 0 6px rgba(255, 105, 180, 0.3);
+}
+
+.login_button {
+    padding: 12px;
+    background: linear-gradient(135deg, #ff8ec3, #ff78b0);
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login_button:hover {
+    transform: scale(1.05);
+}
+
+/* ===== Bottom Text ===== */
+.login_p {
+    margin-top: 15px;
+    font-size: 15px;
+    color: #444;
+}
+
+.login_a {
+    color: #ff6fb7;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login_a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Events Page ===== */
+.main-content h2 {
+    text-align: center;
+    color: #4b4b4b;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+/* Фильтр по категории */
+.filter-bar {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.filter-bar label {
+    margin-right: 0.5rem;
+    font-weight: bold;
+    color: #555;
+}
+.filter-bar select {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.filter-bar select:hover {
+    border-color: #7f5af0;
+}
+
+/* Сетка событий */
+.events {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 0 1rem;
+}
+
+/* Карточка события */
+.event-card {
+    background: linear-gradient(135deg, #f7f0ff, #fff6f0);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.event-card h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.5rem;
+}
+.event-card p {
+    color: #555;
+    flex-grow: 1;
+    margin: 0.5rem 0 1rem 0;
+}
+
+/* Кнопка */
+.button {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #7f5af0, #6a11cb);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+.button:hover {
+    background: linear-gradient(135deg, #6a11cb, #7f5af0);
+    transform: translateY(-2px);
+}
+
+/* Пагинация */
+.pagination {
+    text-align: center;
+    margin: 2rem 0;
+}
+.pagination a {
+    margin: 0 0.3rem;
+    padding: 0.5rem 0.8rem;
+    text-decoration: none;
+    border-radius: 8px;
+    background-color: #e0e0e0;
+    color: #333;
+    transition: background 0.2s ease;
+}
+.pagination a:hover {
+    background-color: #7f5af0;
+    color: #fff;
+}
+.pagination a.active {
+    background: linear-gradient(135deg, #7f5af0, #6a11cb);
+    color: #fff;
+}

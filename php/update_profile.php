@@ -1,102 +1,88 @@
 <?php
-
 session_start();
-
-/**
- * Redirects the user to the login page if they are not logged in.
- */
-if (!isset($_SESSION['user'])) {
-    header('Location: ../php/index.php'); 
-    exit(); 
-}
-
-/**
- * Includes the database connection file to interact with the database.
- */
 include 'connect.php';
 
-// Retrieves the user's session information.
+// Если пользователь не авторизован
+if (!isset($_SESSION['user'])) {
+    header('Location: ../php/index.php');
+    exit();
+}
+
+// Получаем данные пользователя из сессии
 $user = $_SESSION['user'];
-$userId = $user['id']; 
-$username = htmlspecialchars($user['username']); 
-$email = htmlspecialchars($user['email']); 
-$password = isset($_POST['password']) ? $_POST['password'] : null; // Password is optional.
+$userId = $user['id'];
 
-/**
- * Handles the upload of a profile photo.
- * Verifies the file type, moves the file to the upload directory, and updates the database with the new file name.
- * 
- * @return void
- */
-if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['error'] === 0) {
-    // Allowed file extensions for profile photo.
-    $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
-    $fileInfo = pathinfo($_FILES['profile_photo']['name']);
-    $fileExtension = strtolower($fileInfo['extension']);
+// --- ОБНОВЛЕНИЕ ПРОФИЛЯ ---
 
-    if (in_array($fileExtension, $allowedExtensions)) {
-        $fileName = uniqid() . '.' . $fileExtension; // Generates a unique file name
-        $uploadDir = '../images/'; 
-        $uploadFile = $uploadDir . $fileName;
+// Проверяем, была ли отправка формы
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-        if (move_uploaded_file($_FILES['profile_photo']['tmp_name'], $uploadFile)) {
-            // Update the profile photo in the database.
-            $stmt = $conn->prepare("UPDATE users SET profile_photo = :profile_photo WHERE id = :user_id");
-            $stmt->execute(['profile_photo' => $fileName, 'user_id' => $userId]);
+    // --- 1️⃣ Загрузка фото ---
+    if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['error'] !== UPLOAD_ERR_NO_FILE) {
+        $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+        $fileTmpPath = $_FILES['profile_photo']['tmp_name'];
+        $fileName = $_FILES['profile_photo']['name'];
+        $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+        $uploadDir = '../images/';
 
-            // Update the session with the new profile photo.
-            $_SESSION['user']['profile_photo'] = $fileName;
-
-            $_SESSION['profile_update_success'] = "Profile photo updated successfully."; 
-        } else {
-            $_SESSION['profile_update_error'] = "Error uploading the file."; 
+        // Создаём папку, если её нет
+        if (!file_exists($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
         }
-    } else {
-        $_SESSION['profile_update_error'] = "Invalid file format.";
+
+        // Проверка расширения
+        if (in_array($fileExtension, $allowedExtensions)) {
+            $newFileName = uniqid() . '.' . $fileExtension;
+            $uploadFile = $uploadDir . $newFileName;
+
+            if (move_uploaded_file($fileTmpPath, $uploadFile)) {
+                // Сохраняем имя файла в базе
+                $stmt = $conn->prepare("UPDATE users SET profile_photo = :profile_photo WHERE id = :user_id");
+                $stmt->execute([
+                    'profile_photo' => $newFileName,
+                    'user_id' => $userId
+                ]);
+
+                // Обновляем сессию
+                $_SESSION['user']['profile_photo'] = $newFileName;
+                $_SESSION['profile_update_success'] = "Profile photo updated successfully.";
+            } else {
+                $_SESSION['profile_update_error'] = "Error uploading the file. Check folder permissions.";
+            }
+        } else {
+            $_SESSION['profile_update_error'] = "Invalid file format. Allowed: jpg, jpeg, png, gif.";
+        }
     }
-} else {
-    $_SESSION['profile_update_error'] = "No file uploaded or upload error."; 
-}
 
-/**
- * Updates the user's username if it has changed.
- */
-if (isset($_POST['username']) && $_POST['username'] !== $username) {
-    $stmt = $conn->prepare("UPDATE users SET username = :username WHERE id = :user_id");
-    if ($stmt->execute(['username' => $_POST['username'], 'user_id' => $userId])) {
-        // Update the session with the new username.
-        $_SESSION['user']['username'] = $_POST['username'];
+    // --- 2️⃣ Обновление username ---
+    if (!empty($_POST['username']) && $_POST['username'] !== $user['username']) {
+        $stmt = $conn->prepare("UPDATE users SET username = :username WHERE id = :user_id");
+        if ($stmt->execute(['username' => $_POST['username'], 'user_id' => $userId])) {
+            $_SESSION['user']['username'] = $_POST['username'];
+        }
     }
-}
 
-/**
- * Updates the user's email if it has changed.
- */
-if (isset($_POST['email']) && $_POST['email'] !== $email) {
-    $stmt = $conn->prepare("UPDATE users SET email = :email WHERE id = :user_id");
-    if ($stmt->execute(['email' => $_POST['email'], 'user_id' => $userId])) {
-        
-        $_SESSION['user']['email'] = $_POST['email'];
+    // --- 3️⃣ Обновление email ---
+    if (!empty($_POST['email']) && $_POST['email'] !== $user['email']) {
+        $stmt = $conn->prepare("UPDATE users SET email = :email WHERE id = :user_id");
+        if ($stmt->execute(['email' => $_POST['email'], 'user_id' => $userId])) {
+            $_SESSION['user']['email'] = $_POST['email'];
+        }
     }
-}
 
-/**
- * Updates the user's password if it has been provided and is different from the current password.
- * The new password is hashed for security before being saved.
- */
-if (!empty($password) && (empty($_SESSION['user']['password']) || $password !== $_SESSION['user']['password'])) {
-    // Hash the new password for security.
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-    $stmt = $conn->prepare("UPDATE users SET password = :password WHERE id = :user_id");
-    $stmt->execute(['password' => $hashedPassword, 'user_id' => $userId]);
-    
-    // Update the session with the new hashed password.
-    $_SESSION['user']['password'] = $hashedPassword;
-}
+    // --- 4️⃣ Обновление пароля ---
+    if (!empty($_POST['password'])) {
+        $hashedPassword = password_hash($_POST['password'], PASSWORD_DEFAULT);
+        $stmt = $conn->prepare("UPDATE users SET password = :password WHERE id = :user_id");
+        $stmt->execute([
+            'password' => $hashedPassword,
+            'user_id' => $userId
+        ]);
+        $_SESSION['user']['password'] = $hashedPassword;
+    }
 
-/**
- * Redirects the user to their profile page after making updates.
- */
-header('Location: ../php/profile.php');
-exit(); 
+    // --- 5️⃣ Редирект обратно на профиль ---
+    header('Location: ../php/profile.php');
+    exit();
+}
 ?>
